@@ -27,6 +27,7 @@ import { Route as ProposalsRouteImport } from './routes/proposals'
 import { Route as ReportsRouteImport } from './routes/reports'
 import { Route as ServicesRouteImport } from './routes/services'
 import { Route as SettingsRouteImport } from './routes/settings'
+import { Route as SignInRouteImport } from './routes/sign-in'
 import { Route as SupportRouteImport } from './routes/support'
 import { Route as TasksRouteImport } from './routes/tasks'
 import { Route as TeamRouteImport } from './routes/team'
@@ -122,6 +123,11 @@ const SettingsRoute = SettingsRouteImport.update({
   path: '/settings',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SignInRoute = SignInRouteImport.update({
+  id: '/sign-in',
+  path: '/sign-in',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SupportRoute = SupportRouteImport.update({
   id: '/support',
   path: '/support',
@@ -162,6 +168,7 @@ export interface FileRoutesByFullPath {
   '/reports': typeof ReportsRoute
   '/services': typeof ServicesRoute
   '/settings': typeof SettingsRoute
+  '/sign-in': typeof SignInRoute
   '/support': typeof SupportRoute
   '/tasks': typeof TasksRoute
   '/team': typeof TeamRoute
@@ -186,6 +193,7 @@ export interface FileRoutesByTo {
   '/reports': typeof ReportsRoute
   '/services': typeof ServicesRoute
   '/settings': typeof SettingsRoute
+  '/sign-in': typeof SignInRoute
   '/support': typeof SupportRoute
   '/tasks': typeof TasksRoute
   '/team': typeof TeamRoute
@@ -211,6 +219,7 @@ export interface FileRoutesById {
   '/reports': typeof ReportsRoute
   '/services': typeof ServicesRoute
   '/settings': typeof SettingsRoute
+  '/sign-in': typeof SignInRoute
   '/support': typeof SupportRoute
   '/tasks': typeof TasksRoute
   '/team': typeof TeamRoute
@@ -237,6 +246,7 @@ export interface FileRouteTypes {
     | '/reports'
     | '/services'
     | '/settings'
+    | '/sign-in'
     | '/support'
     | '/tasks'
     | '/team'
@@ -261,6 +271,7 @@ export interface FileRouteTypes {
     | '/reports'
     | '/services'
     | '/settings'
+    | '/sign-in'
     | '/support'
     | '/tasks'
     | '/team'
@@ -285,6 +296,7 @@ export interface FileRouteTypes {
     | '/reports'
     | '/services'
     | '/settings'
+    | '/sign-in'
     | '/support'
     | '/tasks'
     | '/team'
@@ -310,6 +322,7 @@ export interface RootRouteChildren {
   ReportsRoute: typeof ReportsRoute
   ServicesRoute: typeof ServicesRoute
   SettingsRoute: typeof SettingsRoute
+  SignInRoute: typeof SignInRoute
   SupportRoute: typeof SupportRoute
   TasksRoute: typeof TasksRoute
   TeamRoute: typeof TeamRoute
@@ -443,6 +456,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SettingsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/sign-in': {
+      id: '/sign-in'
+      path: '/sign-in'
+      fullPath: '/sign-in'
+      preLoaderRoute: typeof SignInRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/support': {
       id: '/support'
       path: '/support'
@@ -504,6 +524,7 @@ const rootRouteChildren: RootRouteChildren = {
   ReportsRoute: ReportsRoute,
   ServicesRoute: ServicesRoute,
   SettingsRoute: SettingsRoute,
+  SignInRoute: SignInRoute,
   SupportRoute: SupportRoute,
   TasksRoute: TasksRoute,
   TeamRoute: TeamRoute,

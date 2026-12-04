@@ -1,24 +1,27 @@
-# Brand Identity Hub
+# Scale-R WorkOSystem
 
-follow the entire markdown pasted text and additional info use this logo throughout the entire application from logos to favicon etc
+The internal operating system for Scale-R: pipeline, clients, projects, tasks, finance,
+meetings, documents, support, automations and the client portal.
 
-This project was built with [Lovable](https://lovable.dev).
+It is a **separate application** from the Control Centre (the admin app). The two share only:
 
-## Build with Lovable
+- the backend: one Supabase project built from `workos-platform/supabase/migrations`, and
+- the platform contracts, vendored into `src/contracts/` (do not edit them here).
 
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/dbaec601-dd4f-4428-bf84-6d5163f01ad4).
+See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for how it is built and
+`../READINESS_REPORT.md` for what is verified, incomplete or blocked.
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+## Running
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
+cp .env.example .env        # fill in VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY
+npm install                 # or: bun install
+npm run dev                 # http://localhost:5173
+npm test                    # unit tests
+npm run build && node .output/server/index.mjs
 ```
+
+Without the Supabase values the app shows a "Backend not configured" screen. It never shows
+sample data.
+
+Set `NITRO_PRESET` (e.g. `vercel`, `netlify`, `cloudflare-module`) to build for another host.

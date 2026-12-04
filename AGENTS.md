@@ -29,10 +29,13 @@ use the editor.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
 
-## Project rules
-- Frontend only: no Lovable Cloud or Base44 as backend; the backend is built separately — keeps Scale-R ownership.
-- UI reads data only via `listQuery()` in src/lib/services/api.ts; fixtures are labelled development data — so a backend adapter can swap in.
-- Writes call `backendAction()` until the backend exists — never fake persistence.
-- Calculations live in src/lib/rules.ts with tests — reports must not disagree.
-- Never show an integration as connected unless it truly is.
-- Design tokens/components are shared with the Control Centre app (docs/DESIGN_SYSTEM.md); change them compatibly.
+## WorkOSystem rules
+- This app is separate from the Control Centre: never import its files. Shared code arrives only through `src/contracts/` (vendored from `workos-platform`, do not edit). Why: each app must be extractable into its own repository.
+- Reads go through `listQuery()` / `useList()` (`src/lib/services/api.ts`, `src/lib/page.ts`) → Supabase public views. Writes go through `mutate()` / `ActionDialog` → checked database functions with an idempotency key. Why: the database authorises, validates and audits every change.
+- WorkOSystem holds no secrets. Only `VITE_*` public values; never the service-role key. Why: everything in this app reaches the browser.
+- Hiding a control is never authorization; the backend enforces every permission. Show a disabled control with the reason instead of a dead button.
+- No fabricated data, no fake success. Empty, unconnected, forbidden and unavailable states say what they are (`EmptyState`, `Unavailable`, `PageError`).
+- Calculations come from `src/contracts` rules or server views, never local re-implementations. Why: reports in both apps must agree.
+- Never show an integration as connected unless the backend says it is.
+- Portable build (vite.config.ts, NITRO_PRESET). No Lovable/Base44 runtime dependency.
+- Status docs: `docs/ARCHITECTURE.md`, `../READINESS_REPORT.md`.

@@ -1,9 +1,11 @@
-import logo from "@/assets/scale-r-logo.png.asset.json";
+import mark from "@/assets/scale-r-mark.png";
 import { cn } from "@/lib/utils";
 
-export const LOGO_URL = logo.url;
+export const LOGO_URL = mark;
 export function BrandMark({ className }: { className?: string }) {
-  return <img src={logo.url} alt="Scale-R" className={cn("size-7 object-contain", className)} />;
+  return (
+    <img src={mark} alt="Scale-R" className={cn("size-7 rounded-md object-contain", className)} />
+  );
 }
 export function BrandLockup({ sub = "WorkOSystem" }: { sub?: string }) {
   return (

@@ -1,22 +1,16 @@
 # WorkOSystem checklist
 
-## Done (frontend)
-- Design tokens, shell, global search, notifications, theme, role preview, offline banner
-- Today, Pipeline (board/list, lead conversion), Clients (+ detail), Projects, Tasks, Finance, Planning, Services, Proposals, Marketing, Team, Meetings & messages, Documents, Systems & QA, Support, Client portal preview, Reports, Automations, Integrations, Settings & identities, Notifications
-- Docs: docs/ARCHITECTURE.md, API_CONTRACTS.md, CONTROL_CENTRE.md, DESIGN_SYSTEM.md
+Status of record: `../READINESS_REPORT.md`. This file lists only what is next.
 
 ## Waiting on Scale-R
-- The verified names of the 13 historical pipeline stages
-- Service and subscription prices
+- Supabase project (URL, anon key) and an email provider for invitations and password reset
+- Verified names and probabilities of the pipeline stages
+- Service and subscription prices; VAT/tax treatment
 - Final permission model (roles are provisional)
-- Choice of accounting, billing and monitoring providers
-- Control Centre URL
+- Accounting, billing, monitoring and AI provider choices; OAuth apps for integrations
+- Control Centre URL; full logo
 
-## Backend work (Claude Code)
-- Implement adapter for docs/API_CONTRACTS.md; replace `backendAction` with real mutations
-- Auth, server-side permissions, audit log, idempotent automation engine
-- Real search, file storage, notification delivery
-
-## Known limitations
-- All data is fictional development data and nothing is saved
-- Deal/record detail drawers beyond clients are not built yet
+## Next engineering work
+- Workflow builder (creating automations); quiet hours for notifications
+- Statements filtered by period; server-side paging beyond 1000 rows
+- Browser end-to-end tests against a real Supabase project

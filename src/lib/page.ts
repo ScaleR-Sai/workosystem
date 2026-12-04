@@ -1,16 +1,21 @@
 import type { QueryClient } from "@tanstack/react-query";
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { listQuery, type ResourceKey } from "./services/api";
+import { listQuery, type ResourceKey, type Row } from "./services/api";
 
 export const pageHead = (title: string, description: string) => ({
   meta: [
     { title: `${title} · Scale-R WorkOSystem` },
     { name: "description", content: description },
-    { property: "og:title", content: `${title} · Scale-R WorkOSystem` },
-    { property: "og:description", content: description },
-    { property: "og:type", content: "website" },
-    { name: "twitter:card", content: "summary" },
   ],
 });
-export const ensure = (qc: QueryClient, ...keys: ResourceKey[]) => Promise.all(keys.map((k) => qc.ensureQueryData(listQuery(k))));
-export function useList<K extends ResourceKey>(k: K) { return useSuspenseQuery(listQuery(k)).data; }
+
+/** Prefetch a page's data in the browser. Never throws: the page shows loading/error states itself. */
+export const ensure = (qc: QueryClient, ...keys: ResourceKey[]) => {
+  if (typeof window === "undefined") return;
+  for (const k of keys) void qc.prefetchQuery(listQuery(k));
+};
+
+/** Rows of a resource the current user may read (RLS applies). Suspends while loading. */
+export function useList<K extends ResourceKey>(k: K): Row<K>[] {
+  return useSuspenseQuery(listQuery(k)).data;
+}
