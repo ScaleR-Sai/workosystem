@@ -38,4 +38,4 @@ use the editor.
 - Calculations come from `src/contracts` rules or server views, never local re-implementations. Why: reports in both apps must agree.
 - Never show an integration as connected unless the backend says it is.
 - Portable build (vite.config.ts, NITRO_PRESET). No Lovable/Base44 runtime dependency.
-- Status docs: `docs/ARCHITECTURE.md`, `../READINESS_REPORT.md`.
+- Status docs: `docs/ARCHITECTURE.md`, the readiness report in workos-platform (`docs/READINESS_REPORT.md`).

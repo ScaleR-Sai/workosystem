@@ -1,6 +1,6 @@
 # WorkOSystem checklist
 
-Status of record: `../READINESS_REPORT.md`. This file lists only what is next.
+Status of record: [readiness report](https://github.com/dirsai-org/workos-platform/blob/main/docs/READINESS_REPORT.md) (workos-platform). This file lists only what is next.
 
 ## Waiting on Scale-R
 - Supabase project (URL, anon key) and an email provider for invitations and password reset
