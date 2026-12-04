@@ -9,7 +9,7 @@ It is a **separate application** from the Control Centre (the admin app). The tw
 - the platform contracts, vendored into `src/contracts/` (do not edit them here).
 
 See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for how it is built and
-the [readiness report](https://github.com/dirsai-org/workos-platform/blob/main/docs/READINESS_REPORT.md) in workos-platform for what is verified, incomplete or blocked.
+the [readiness report](https://github.com/ScaleR-Sai/workos-platform/blob/main/docs/READINESS_REPORT.md) in workos-platform for what is verified, incomplete or blocked.
 
 ## Running
 
