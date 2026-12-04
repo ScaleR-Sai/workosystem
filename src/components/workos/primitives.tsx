@@ -86,7 +86,7 @@ export function Panel({ title, action, children, className, description }: { tit
   );
 }
 
-export function Metric({ label, value, hint, tone }: { label: string; value: ReactNode; hint?: ReactNode; tone?: Tone }) {
+export function Metric({ label, value, hint, tone }: { label: string; value: ReactNode; hint?: ReactNode; tone?: Tone | undefined }) {
   return (
     <div className="rounded-xl border bg-card px-4 py-3">
       <div className="text-xs text-muted-foreground">{label}</div>

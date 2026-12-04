@@ -10,8 +10,26 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AutomationsRouteImport } from './routes/automations'
 import { Route as ClientsRouteImport } from './routes/clients'
+import { Route as DocumentsRouteImport } from './routes/documents'
+import { Route as FinanceRouteImport } from './routes/finance'
+import { Route as IntegrationsRouteImport } from './routes/integrations'
+import { Route as MarketingRouteImport } from './routes/marketing'
+import { Route as MeetingsRouteImport } from './routes/meetings'
+import { Route as NotificationsRouteImport } from './routes/notifications'
+import { Route as OperationsRouteImport } from './routes/operations'
 import { Route as PipelineRouteImport } from './routes/pipeline'
+import { Route as PlanningRouteImport } from './routes/planning'
+import { Route as PortalRouteImport } from './routes/portal'
+import { Route as ProjectsRouteImport } from './routes/projects'
+import { Route as ProposalsRouteImport } from './routes/proposals'
+import { Route as ReportsRouteImport } from './routes/reports'
+import { Route as ServicesRouteImport } from './routes/services'
+import { Route as SettingsRouteImport } from './routes/settings'
+import { Route as SupportRouteImport } from './routes/support'
+import { Route as TasksRouteImport } from './routes/tasks'
+import { Route as TeamRouteImport } from './routes/team'
 import { Route as ClientsClientIdRouteImport } from './routes/clients/$clientId'
 
 const IndexRoute = IndexRouteImport.update({
@@ -19,14 +37,104 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AutomationsRoute = AutomationsRouteImport.update({
+  id: '/automations',
+  path: '/automations',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ClientsRoute = ClientsRouteImport.update({
   id: '/clients',
   path: '/clients',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DocumentsRoute = DocumentsRouteImport.update({
+  id: '/documents',
+  path: '/documents',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FinanceRoute = FinanceRouteImport.update({
+  id: '/finance',
+  path: '/finance',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const IntegrationsRoute = IntegrationsRouteImport.update({
+  id: '/integrations',
+  path: '/integrations',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MarketingRoute = MarketingRouteImport.update({
+  id: '/marketing',
+  path: '/marketing',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MeetingsRoute = MeetingsRouteImport.update({
+  id: '/meetings',
+  path: '/meetings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NotificationsRoute = NotificationsRouteImport.update({
+  id: '/notifications',
+  path: '/notifications',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OperationsRoute = OperationsRouteImport.update({
+  id: '/operations',
+  path: '/operations',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PipelineRoute = PipelineRouteImport.update({
   id: '/pipeline',
   path: '/pipeline',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PlanningRoute = PlanningRouteImport.update({
+  id: '/planning',
+  path: '/planning',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PortalRoute = PortalRouteImport.update({
+  id: '/portal',
+  path: '/portal',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProjectsRoute = ProjectsRouteImport.update({
+  id: '/projects',
+  path: '/projects',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProposalsRoute = ProposalsRouteImport.update({
+  id: '/proposals',
+  path: '/proposals',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReportsRoute = ReportsRouteImport.update({
+  id: '/reports',
+  path: '/reports',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServicesRoute = ServicesRouteImport.update({
+  id: '/services',
+  path: '/services',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SettingsRoute = SettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SupportRoute = SupportRouteImport.update({
+  id: '/support',
+  path: '/support',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TasksRoute = TasksRouteImport.update({
+  id: '/tasks',
+  path: '/tasks',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TeamRoute = TeamRouteImport.update({
+  id: '/team',
+  path: '/team',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ClientsClientIdRoute = ClientsClientIdRouteImport.update({
@@ -37,35 +145,174 @@ const ClientsClientIdRoute = ClientsClientIdRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/automations': typeof AutomationsRoute
   '/clients': typeof ClientsRouteWithChildren
+  '/documents': typeof DocumentsRoute
+  '/finance': typeof FinanceRoute
+  '/integrations': typeof IntegrationsRoute
+  '/marketing': typeof MarketingRoute
+  '/meetings': typeof MeetingsRoute
+  '/notifications': typeof NotificationsRoute
+  '/operations': typeof OperationsRoute
   '/pipeline': typeof PipelineRoute
+  '/planning': typeof PlanningRoute
+  '/portal': typeof PortalRoute
+  '/projects': typeof ProjectsRoute
+  '/proposals': typeof ProposalsRoute
+  '/reports': typeof ReportsRoute
+  '/services': typeof ServicesRoute
+  '/settings': typeof SettingsRoute
+  '/support': typeof SupportRoute
+  '/tasks': typeof TasksRoute
+  '/team': typeof TeamRoute
   '/clients/$clientId': typeof ClientsClientIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/automations': typeof AutomationsRoute
   '/clients': typeof ClientsRouteWithChildren
+  '/documents': typeof DocumentsRoute
+  '/finance': typeof FinanceRoute
+  '/integrations': typeof IntegrationsRoute
+  '/marketing': typeof MarketingRoute
+  '/meetings': typeof MeetingsRoute
+  '/notifications': typeof NotificationsRoute
+  '/operations': typeof OperationsRoute
   '/pipeline': typeof PipelineRoute
+  '/planning': typeof PlanningRoute
+  '/portal': typeof PortalRoute
+  '/projects': typeof ProjectsRoute
+  '/proposals': typeof ProposalsRoute
+  '/reports': typeof ReportsRoute
+  '/services': typeof ServicesRoute
+  '/settings': typeof SettingsRoute
+  '/support': typeof SupportRoute
+  '/tasks': typeof TasksRoute
+  '/team': typeof TeamRoute
   '/clients/$clientId': typeof ClientsClientIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/automations': typeof AutomationsRoute
   '/clients': typeof ClientsRouteWithChildren
+  '/documents': typeof DocumentsRoute
+  '/finance': typeof FinanceRoute
+  '/integrations': typeof IntegrationsRoute
+  '/marketing': typeof MarketingRoute
+  '/meetings': typeof MeetingsRoute
+  '/notifications': typeof NotificationsRoute
+  '/operations': typeof OperationsRoute
   '/pipeline': typeof PipelineRoute
+  '/planning': typeof PlanningRoute
+  '/portal': typeof PortalRoute
+  '/projects': typeof ProjectsRoute
+  '/proposals': typeof ProposalsRoute
+  '/reports': typeof ReportsRoute
+  '/services': typeof ServicesRoute
+  '/settings': typeof SettingsRoute
+  '/support': typeof SupportRoute
+  '/tasks': typeof TasksRoute
+  '/team': typeof TeamRoute
   '/clients/$clientId': typeof ClientsClientIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/clients' | '/pipeline' | '/clients/$clientId'
+  fullPaths:
+    | '/'
+    | '/automations'
+    | '/clients'
+    | '/documents'
+    | '/finance'
+    | '/integrations'
+    | '/marketing'
+    | '/meetings'
+    | '/notifications'
+    | '/operations'
+    | '/pipeline'
+    | '/planning'
+    | '/portal'
+    | '/projects'
+    | '/proposals'
+    | '/reports'
+    | '/services'
+    | '/settings'
+    | '/support'
+    | '/tasks'
+    | '/team'
+    | '/clients/$clientId'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/clients' | '/pipeline' | '/clients/$clientId'
-  id: '__root__' | '/' | '/clients' | '/pipeline' | '/clients/$clientId'
+  to:
+    | '/'
+    | '/automations'
+    | '/clients'
+    | '/documents'
+    | '/finance'
+    | '/integrations'
+    | '/marketing'
+    | '/meetings'
+    | '/notifications'
+    | '/operations'
+    | '/pipeline'
+    | '/planning'
+    | '/portal'
+    | '/projects'
+    | '/proposals'
+    | '/reports'
+    | '/services'
+    | '/settings'
+    | '/support'
+    | '/tasks'
+    | '/team'
+    | '/clients/$clientId'
+  id:
+    | '__root__'
+    | '/'
+    | '/automations'
+    | '/clients'
+    | '/documents'
+    | '/finance'
+    | '/integrations'
+    | '/marketing'
+    | '/meetings'
+    | '/notifications'
+    | '/operations'
+    | '/pipeline'
+    | '/planning'
+    | '/portal'
+    | '/projects'
+    | '/proposals'
+    | '/reports'
+    | '/services'
+    | '/settings'
+    | '/support'
+    | '/tasks'
+    | '/team'
+    | '/clients/$clientId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AutomationsRoute: typeof AutomationsRoute
   ClientsRoute: typeof ClientsRouteWithChildren
+  DocumentsRoute: typeof DocumentsRoute
+  FinanceRoute: typeof FinanceRoute
+  IntegrationsRoute: typeof IntegrationsRoute
+  MarketingRoute: typeof MarketingRoute
+  MeetingsRoute: typeof MeetingsRoute
+  NotificationsRoute: typeof NotificationsRoute
+  OperationsRoute: typeof OperationsRoute
   PipelineRoute: typeof PipelineRoute
+  PlanningRoute: typeof PlanningRoute
+  PortalRoute: typeof PortalRoute
+  ProjectsRoute: typeof ProjectsRoute
+  ProposalsRoute: typeof ProposalsRoute
+  ReportsRoute: typeof ReportsRoute
+  ServicesRoute: typeof ServicesRoute
+  SettingsRoute: typeof SettingsRoute
+  SupportRoute: typeof SupportRoute
+  TasksRoute: typeof TasksRoute
+  TeamRoute: typeof TeamRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -77,6 +324,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/automations': {
+      id: '/automations'
+      path: '/automations'
+      fullPath: '/automations'
+      preLoaderRoute: typeof AutomationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/clients': {
       id: '/clients'
       path: '/clients'
@@ -84,11 +338,130 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ClientsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/documents': {
+      id: '/documents'
+      path: '/documents'
+      fullPath: '/documents'
+      preLoaderRoute: typeof DocumentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/finance': {
+      id: '/finance'
+      path: '/finance'
+      fullPath: '/finance'
+      preLoaderRoute: typeof FinanceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/integrations': {
+      id: '/integrations'
+      path: '/integrations'
+      fullPath: '/integrations'
+      preLoaderRoute: typeof IntegrationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/marketing': {
+      id: '/marketing'
+      path: '/marketing'
+      fullPath: '/marketing'
+      preLoaderRoute: typeof MarketingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/meetings': {
+      id: '/meetings'
+      path: '/meetings'
+      fullPath: '/meetings'
+      preLoaderRoute: typeof MeetingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/notifications': {
+      id: '/notifications'
+      path: '/notifications'
+      fullPath: '/notifications'
+      preLoaderRoute: typeof NotificationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/operations': {
+      id: '/operations'
+      path: '/operations'
+      fullPath: '/operations'
+      preLoaderRoute: typeof OperationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/pipeline': {
       id: '/pipeline'
       path: '/pipeline'
       fullPath: '/pipeline'
       preLoaderRoute: typeof PipelineRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/planning': {
+      id: '/planning'
+      path: '/planning'
+      fullPath: '/planning'
+      preLoaderRoute: typeof PlanningRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/portal': {
+      id: '/portal'
+      path: '/portal'
+      fullPath: '/portal'
+      preLoaderRoute: typeof PortalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/projects': {
+      id: '/projects'
+      path: '/projects'
+      fullPath: '/projects'
+      preLoaderRoute: typeof ProjectsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/proposals': {
+      id: '/proposals'
+      path: '/proposals'
+      fullPath: '/proposals'
+      preLoaderRoute: typeof ProposalsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reports': {
+      id: '/reports'
+      path: '/reports'
+      fullPath: '/reports'
+      preLoaderRoute: typeof ReportsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services': {
+      id: '/services'
+      path: '/services'
+      fullPath: '/services'
+      preLoaderRoute: typeof ServicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/settings': {
+      id: '/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof SettingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/support': {
+      id: '/support'
+      path: '/support'
+      fullPath: '/support'
+      preLoaderRoute: typeof SupportRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tasks': {
+      id: '/tasks'
+      path: '/tasks'
+      fullPath: '/tasks'
+      preLoaderRoute: typeof TasksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/team': {
+      id: '/team'
+      path: '/team'
+      fullPath: '/team'
+      preLoaderRoute: typeof TeamRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/clients/$clientId': {
@@ -114,8 +487,26 @@ const ClientsRouteWithChildren =
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AutomationsRoute: AutomationsRoute,
   ClientsRoute: ClientsRouteWithChildren,
+  DocumentsRoute: DocumentsRoute,
+  FinanceRoute: FinanceRoute,
+  IntegrationsRoute: IntegrationsRoute,
+  MarketingRoute: MarketingRoute,
+  MeetingsRoute: MeetingsRoute,
+  NotificationsRoute: NotificationsRoute,
+  OperationsRoute: OperationsRoute,
   PipelineRoute: PipelineRoute,
+  PlanningRoute: PlanningRoute,
+  PortalRoute: PortalRoute,
+  ProjectsRoute: ProjectsRoute,
+  ProposalsRoute: ProposalsRoute,
+  ReportsRoute: ReportsRoute,
+  ServicesRoute: ServicesRoute,
+  SettingsRoute: SettingsRoute,
+  SupportRoute: SupportRoute,
+  TasksRoute: TasksRoute,
+  TeamRoute: TeamRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

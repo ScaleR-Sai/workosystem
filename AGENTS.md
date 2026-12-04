@@ -28,3 +28,11 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Frontend only: no Lovable Cloud or Base44 as backend; the backend is built separately — keeps Scale-R ownership.
+- UI reads data only via `listQuery()` in src/lib/services/api.ts; fixtures are labelled development data — so a backend adapter can swap in.
+- Writes call `backendAction()` until the backend exists — never fake persistence.
+- Calculations live in src/lib/rules.ts with tests — reports must not disagree.
+- Never show an integration as connected unless it truly is.
+- Design tokens/components are shared with the Control Centre app (docs/DESIGN_SYSTEM.md); change them compatibly.
