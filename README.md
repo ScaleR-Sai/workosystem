@@ -25,3 +25,20 @@ Without the Supabase values the app shows a "Backend not configured" screen. It 
 sample data.
 
 Set `NITRO_PRESET` (e.g. `vercel`, `netlify`, `cloudflare-module`) to build for another host.
+
+## Deploying to Vercel
+
+Import this repository in Vercel. `vercel.json` sets the install and build commands; on Vercel
+the build emits Vercel's output format automatically (`VERCEL=1` selects Nitro's `vercel` preset).
+Leave the framework preset as "Other".
+
+Environment variables (Production and Preview):
+
+| Name | Value |
+| --- | --- |
+| `VITE_SUPABASE_URL` | Supabase project URL |
+| `VITE_SUPABASE_ANON_KEY` | Supabase publishable (anon) key |
+| `VITE_CONTROL_CENTRE_URL` | The Control Centre's Vercel URL |
+
+There are no secrets in this app. After the first deploy, add its URL to Supabase Auth
+(Site URL, and `<url>/sign-in` as a redirect URL).
